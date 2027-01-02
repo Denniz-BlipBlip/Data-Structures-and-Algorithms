@@ -65,6 +65,12 @@ Node *insert(Node *node,char *name,int id)
   return node;
 }
 
+Node *find_min(Node *node)
+{
+  while(!checker(node)||!checker(node->left))node=node->left;
+  return node;
+}
+
 Node *delete(Node *node,int id)
 {
   if(!checker(node))return NULL;
@@ -88,7 +94,20 @@ Node *delete(Node *node,int id)
     }
     else 
     {
-
+      Node *temp=find_min(node->right);
+      node->data=temp->data;
+      return node->right=delete(node->right,temp->data->id);
     }
   }
+  return node;
+}
+
+void traversal(Node *node)
+{
+  if(!checker(node))return;
+  traversal(node->left);
+  char name[sizeof node->data->name];
+  snprintf(node->data->name,sizeof node->data->name,"%s",name);
+  printf(name,"%s");
+  traversal(node->right);
 }
